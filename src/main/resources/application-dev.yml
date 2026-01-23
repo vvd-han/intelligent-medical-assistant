@@ -4,13 +4,39 @@ server:
 
 #langchain4j测试模型
 langchain4j:
+#  # deepseek 官方API 接入
+#  open-ai:
+#    chat-model:
+#      base-url: https://api.deepseek.com
+#      api-key: ${DEEPSEEK_API_KEY}
+#      model-name: deepseek-reasoner
+#      log-requests: true
+#      log-responses: true
+  # ollama API 接入
+  ollama:
+    chat-model:
+      # Ollama 默认监听 11434 端口
+      base-url: http://localhost:11434
+      # 对应你通过 ollama run/pull 下载的模型名称
+      model-name: deepseek-r1:1.5b
+      # 控制回答的随机性：0.8 偏向发散/创意，医疗问答建议调低（如 0.2）以保证严谨性
+      temperature: 0.8
+      # 超时设置，PT60S 代表 60 秒
+      timeout: PT60S
+  # 阿里云百炼平台 API 接入
+  community:
+    dashscope:
+      chat-model:
+        # 从环境变量中读取 API Key
+        api-key: ${DASHSCOPE_API_KEY}
+        # 使用通义千问旗舰模型，适合复杂的医疗语义分析
+        model-name: qwen-max
+  # 阿里云百炼平台 DeepSeek 接入
   open-ai:
     chat-model:
-      base-url: http://langchain4j.dev/demo/openai/v1
-      api-key: demo
-      model-name: gpt-4o-mini
-      log-requests: true
-      log-responses: true
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: ${DASHSCOPE_API_KEY}
+      model-name: deepseek-v3.2
 
 #启用日志debug级别
 logging.level.root: debug
