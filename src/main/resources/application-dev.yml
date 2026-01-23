@@ -1,0 +1,16 @@
+# web服务的端口号
+server:
+  port: 8080
+
+#langchain4j测试模型
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: http://langchain4j.dev/demo/openai/v1
+      api-key: demo
+      model-name: gpt-4o-mini
+      log-requests: true
+      log-responses: true
+
+#启用日志debug级别
+logging.level.root: debug

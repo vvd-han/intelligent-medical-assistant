@@ -1,0 +1,5 @@
+spring:
+  config:
+    name: intelligent-medical-assistant
+  profiles:
+    active: dev
