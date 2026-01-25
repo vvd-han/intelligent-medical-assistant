@@ -39,4 +39,4 @@ langchain4j:
       model-name: deepseek-v3.2
 
 #启用日志debug级别
-logging.level.root: debug
+logging.level.root: info
